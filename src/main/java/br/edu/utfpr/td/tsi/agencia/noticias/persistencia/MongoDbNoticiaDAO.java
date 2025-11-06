@@ -20,6 +20,7 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 
+import br.edu.utfpr.td.tsi.agencia.noticias.modelo.Assunto;
 import br.edu.utfpr.td.tsi.agencia.noticias.modelo.Autor;
 import br.edu.utfpr.td.tsi.agencia.noticias.modelo.Noticia;
 
@@ -75,13 +76,11 @@ public class MongoDbNoticiaDAO implements NoticiaDAO {
 			for (Document document : documentosEncontrados) {
 				String id = document.getString("_id");
 				String titulo = document.getString("titulo");
-				String assunto = document.getString("assunto");
 				String conteudo = document.getString("conteudo");
 
 				Noticia noticia = new Noticia();
 				noticia.setId(id);
 				noticia.setTitulo(titulo);
-				noticia.setAssunto(assunto);
 				noticia.setConteudo(conteudo);
 
 				Document documentAutor = (Document) document.get("autor");
@@ -93,6 +92,14 @@ public class MongoDbNoticiaDAO implements NoticiaDAO {
 				noticia.setAutor(autor);
 
 				noticias.add(noticia);
+				
+				Document documentAssunto = (Document) document.get("assunto");
+				String idAssunto = documentAssunto.getString("_id");
+
+				Assunto assunto = new Assunto();
+				assunto.setId(idAssunto);
+				noticia.setAssunto(assunto);
+
 			}
 		}
 		return noticias;

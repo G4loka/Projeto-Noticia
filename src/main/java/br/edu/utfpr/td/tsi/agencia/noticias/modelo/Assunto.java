@@ -3,7 +3,7 @@ package br.edu.utfpr.td.tsi.agencia.noticias.modelo;
 public class Assunto {
 
 	private String nome;
-	private String id;
+	private String idAssunto;
 	private String tipo;
 	private String descricao;
 
@@ -16,11 +16,11 @@ public class Assunto {
 	}
 
 	public String getId() {
-		return id;
+		return idAssunto;
 	}
 
-	public void setId(String id) {
-		this.id = id;
+	public void setId(String idAssunto) {
+		this.idAssunto = idAssunto;
 	}
 
 	public String getTipo() {
@@ -41,7 +41,7 @@ public class Assunto {
 
 	@Override
 	public String toString() {
-		return "Assunto{" + "id='" + id + '\'' + ", nome='" + nome + '\'' + ", tipo='" + tipo + '\'' + ", descricao='"
+		return "Assunto{" + "id='" + idAssunto + '\'' + ", nome='" + nome + '\'' + ", tipo='" + tipo + '\'' + ", descricao='"
 				+ descricao + '\'' + '}';
 	}
 
