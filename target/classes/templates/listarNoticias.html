@@ -38,15 +38,18 @@
             <th class="px-4 py-3 text-left font-medium">Título</th>
             <th class="px-4 py-3 text-left font-medium">Assunto</th>
             <th class="px-4 py-3 text-left font-medium">Conteúdo</th>
+            <th class="px-4 py-3 text-left font-medium">Status</th>
             <th class="px-4 py-3 text-center font-medium">Ações</th>
           </tr>
         </thead>
+
         <tbody>
           <tr th:each="doc : ${noticias}" class="hover:bg-gray-50 border-b">
             <td class="px-4 py-3" th:text="${doc.autor.nome}"></td>
             <td class="px-4 py-3 font-semibold" th:text="${doc.titulo}"></td>
-            <td class="px-4 py-3" th:text="${doc.assunto}"></td>
+            <td class="px-4 py-3" th:text="${doc.assunto.nome}"></td>
             <td class="px-4 py-3 text-gray-700" th:text="${doc.conteudo}"></td>
+           <td class="px-4 py-3 text-black-700" th:text="${doc.statusDescricao}"></td>
             <td class="px-4 py-3 flex justify-center gap-3">
               <a th:href="@{editarNoticia(idNoticia=${doc.id})}" 
                  class="text-blue-700 hover:text-blue-900 transition" title="Editar">

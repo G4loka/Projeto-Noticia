@@ -4,67 +4,72 @@ import java.time.LocalDate;
 
 public class Noticia {
 
-	private String id;
-	private LocalDate dataCriacao;
-	private String titulo;
-	private Autor autor;
-	private String conteudo;
-	private String status;
-	private Assunto assunto;
-	public String getId() {
-		return id;
-	}
+    private String id;
+    private LocalDate dataCriacao;
+    private String titulo;
+    private Autor autor;
+    private String conteudo;
+    private Status status; // 👈 agora é um enum
+    private Assunto assunto;
 
-	public void setId(String id) {
-		this.id = id;
-	}
+    public String getId() {
+        return id;
+    }
 
-	public LocalDate getDataCriacao() {
-		return dataCriacao;
-	}
+    public void setId(String id) {
+        this.id = id;
+    }
 
-	public void setDataCriacao(LocalDate dataCriacao) {
-		this.dataCriacao = dataCriacao;
-	}
+    public LocalDate getDataCriacao() {
+        return dataCriacao;
+    }
 
-	public String getTitulo() {
-		return titulo;
-	}
+    public void setDataCriacao(LocalDate dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
 
-	public void setTitulo(String titulo) {
-		this.titulo = titulo;
-	}
+    public String getTitulo() {
+        return titulo;
+    }
 
-	public Assunto getAssunto() {
-		return assunto;
-	}
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
 
-	public void setAssunto(Assunto assunto) {
-		this.assunto = assunto;
-	}
+    public Assunto getAssunto() {
+        return assunto;
+    }
 
-	public Autor getAutor() {
-		return autor;
-	}
+    public void setAssunto(Assunto assunto) {
+        this.assunto = assunto;
+    }
 
-	public void setAutor(Autor autor) {
-		this.autor = autor;
-	}
+    public Autor getAutor() {
+        return autor;
+    }
 
-	public String getConteudo() {
-		return conteudo;
-	}
+    public void setAutor(Autor autor) {
+        this.autor = autor;
+    }
 
-	public void setConteudo(String conteudo) {
-		this.conteudo = conteudo;
-	}
+    public String getConteudo() {
+        return conteudo;
+    }
 
-	public String getStatus() {
-		return status;
-	}
+    public void setConteudo(String conteudo) {
+        this.conteudo = conteudo;
+    }
 
-	public void setStatus(String status) {
-		this.status = status;
-	}
+    public Status getStatus() {
+        return status;
+    }
 
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+   
+    public String getStatusDescricao() {
+        return status != null ? status.getDescricao() : "";
+    }
 }
