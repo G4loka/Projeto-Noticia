@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Notícia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-2xl">
+    <h1 class="text-2xl font-bold mb-6">Editar Notícia</h1>
+
+    <form method="POST" th:action="@{editarNoticia(idNoticia=${noticia.id})}" class="space-y-4">
+
+      <!-- Autor -->
+      <div>
+        <label>Nome do autor:</label>
+        <input type="text" name="autor.nome" th:value="${noticia.autor?.nome}" class="w-full border rounded p-2" />
+      </div>
+
+      <div>
+        <label>E-mail do autor:</label>
+        <input type="email" name="autor.email" th:value="${noticia.autor?.email}" class="w-full border rounded p-2" />
+      </div>
+
+      <div>
+        <label>Data de nascimento do autor:</label>
+        <input type="date" name="autor.dataNascimento" th:value="${noticia.autor?.dataNascimento}" class="w-full border rounded p-2" />
+      </div>
+
+      <!-- Notícia -->
+      <div>
+        <label>Título:</label>
+        <input type="text" name="titulo" th:value="${noticia.titulo}" class="w-full border rounded p-2" />
+      </div>
+
+      <div>
+        <label>Assunto:</label>
+        <input type="text" name="assunto.nome" th:value="${noticia.assunto?.nome}" class="w-full border rounded p-2" />
+      </div>
+
+      <div>
+        <label>Conteúdo:</label>
+        <textarea name="conteudo" rows="8" class="w-full border rounded p-2" th:text="${noticia.conteudo}"></textarea>
+      </div>
+
+      <!-- Status -->
+      <div>
+        <label>Status:</label>
+        <select name="status" class="w-full border rounded p-2">
+          <option value="">-- selecione --</option>
+          <option th:each="st : ${T(br.edu.utfpr.td.tsi.agencia.noticias.modelo.Status).values()}"
+                  th:value="${st.name()}"
+                  th:text="${st.descricao}"
+                  th:selected="${noticia.status != null and st.name() == noticia.status.name()}">
+          </option>
+        </select>
+      </div>
+
+      <!-- Botão -->
+      <div class="text-center pt-4">
+        <input type="submit" value="Salvar alterações" class="px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-800" />
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
